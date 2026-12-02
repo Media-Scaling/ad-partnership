@@ -398,7 +398,9 @@ async function submitAgreement(){
   $("submitBtn").textContent = "Submitting...";
   try{
     if(WEBHOOK_URL && WEBHOOK_URL.indexOf("http") === 0){
-      await fetch(WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const form = new URLSearchParams();
+      Object.keys(payload).forEach(k => form.append(k, payload[k] == null ? "" : String(payload[k])));
+      await fetch(WEBHOOK_URL, {method:"POST", mode:"no-cors", body: form});
     }
     $("certBox").innerHTML = certRows(cert);
     $("printTerms").innerHTML = termsHTML();
