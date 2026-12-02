@@ -265,9 +265,6 @@
     </div>
     <h3 style="margin-top:4px">Certificate of Signature</h3>
     <div class="summary" id="certBox"></div>
-    <div class="btn-row">
-      <button class="btn btn-outline btn-lg btn-block" onclick="window.print()">Download / print signed agreement</button>
-    </div>
   </section>
 
 </div>
@@ -282,15 +279,6 @@
     <div class="modal-body"><div class="doc-content" id="termsContent"></div></div>
     <div class="modal-foot"><button class="btn" onclick="closeTerms()">Done reading</button></div>
   </div>
-</div>
-
-<!-- Print-only executed agreement -->
-<div id="printable">
-  <h2>Client Ad Partnership Agreement</h2>
-  <p class="meta">Media Scaling &middot; Executed electronically</p>
-  <div id="printTerms"></div>
-  <h4>Certificate of Signature</h4>
-  <div class="summary" id="printCert"></div>
 </div>
 
 <script>
@@ -403,8 +391,6 @@ async function submitAgreement(){
       await fetch(WEBHOOK_URL, {method:"POST", mode:"no-cors", body: form});
     }
     $("certBox").innerHTML = certRows(cert);
-    $("printTerms").innerHTML = termsHTML();
-    $("printCert").innerHTML = certRows(cert);
     $("okName").textContent = contact.split(" ")[0];
     $("step1").classList.add("hidden");
     $("stepDone").classList.remove("hidden");
